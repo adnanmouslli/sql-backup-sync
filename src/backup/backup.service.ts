@@ -24,7 +24,7 @@ export class BackupService {
   private VPS_SQL_PASS = process.env.VPS_SQL_PASS!;
   private VPS_SQL_PORT = process.env.VPS_SQL_PORT || '1433';
 
-  @Cron(CronExpression.EVERY_10_SECONDS)
+  @Cron(CronExpression.EVERY_6_MONTHS)
   async performBackup() {
     this.logger.log('Running SQL Server backup...');
 
@@ -121,7 +121,7 @@ export class BackupService {
       const ssh = new Client();
       const fileName = path.basename(remotePath);
       // مسار مؤقت آمن داخل حاوية السيكوال سيرفر
-      const containerPath = `/var/opt/mssql/backup/${fileName}`; 
+      const containerPath = `/tmp/${fileName}`;
 
       ssh.on('ready', () => {
         this.logger.log('SSH connected to VPS');
